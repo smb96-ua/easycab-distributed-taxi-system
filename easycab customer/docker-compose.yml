@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  kafka:
+    image: wurstmeister/kafka
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_LISTENERS: INSIDE://kafka:9092,OUTSIDE://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: INSIDE://kafka:9092,OUTSIDE://192.168.210.206:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INSIDE:PLAINTEXT,OUTSIDE:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INSIDE
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+    depends_on:
+      - zookeeper
+
+  zookeeper:
+    image: wurstmeister/zookeeper
+    ports:
+      - "2181:2181"
+
+  customer1:
+    build: ./customer
+    environment:
+      KAFKA_BROKER: 192.168.210.206:9092
+    command: python EC_Customer.py --customer_id 1 --kafka 192.168.210.206:9092 --requests_file /app/EC_Requests1.json --locations_file /app/EC_locations.json
+    volumes:
+      - ./customer/EC_Requests1.json:/app/EC_Requests1.json
+      - ./customer/EC_locations.json:/app/EC_locations.json
+    depends_on:
+      - kafka
+
+  customer2:
+    build: ./customer
+    environment:
+      KAFKA_BROKER: 192.168.210.206:9092
+    command: python EC_Customer.py --customer_id 2 --kafka 192.168.210.206:9092 --requests_file /app/EC_Requests2.json --locations_file /app/EC_locations.json
+    volumes:
+      - ./customer/EC_Requests2.json:/app/EC_Requests2.json
+      - ./customer/EC_locations.json:/app/EC_locations.json
+    depends_on:
+      - kafka
+
+  customer3:
+    build: ./customer
+    environment:
+      KAFKA_BROKER: 192.168.210.206:9092
+    command: python EC_Customer.py --customer_id 3 --kafka 192.168.210.206:9092 --requests_file /app/EC_Requests3.json --locations_file /app/EC_locations.json
+    volumes:
+      - ./customer/EC_Requests3.json:/app/EC_Requests3.json
+      - ./customer/EC_locations.json:/app/EC_locations.json
+    depends_on:
+      - kafka
+
+  customer4:
+    build: ./customer
+    environment:
+      KAFKA_BROKER: 192.168.210.206:9092
+    command: python EC_Customer.py --customer_id 4 --kafka 192.168.210.206:9092 --requests_file /app/EC_Requests4.json --locations_file /app/EC_locations.json
+    volumes:
+      - ./customer/EC_Requests4.json:/app/EC_Requests4.json
+      - ./customer/EC_locations.json:/app/EC_locations.json
+    depends_on:
+      - kafka
+
+  customer5:
+    build: ./customer
+    environment:
+      KAFKA_BROKER: 192.168.210.206:9092
+    command: python EC_Customer.py --customer_id 5 --kafka 192.168.210.206:9092 --requests_file /app/EC_Requests5.json --locations_file /app/EC_locations.json
+    volumes:
+      - ./customer/EC_Requests5.json:/app/EC_Requests5.json
+      - ./customer/EC_locations.json:/app/EC_locations.json
+    depends_on:
+      - kafka
+
+  viewer_customer:
+    build: ./customer
+    environment:
+      DISPLAY: $DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    privileged: true
+    command: python EC_Viewer.py --kafka 192.168.210.206:29092 --group_id viewer_customer

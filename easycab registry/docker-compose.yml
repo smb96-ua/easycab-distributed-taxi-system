@@ -1,0 +1,19 @@
+version: "3.8"
+
+networks:
+  taxi_network:
+    driver: bridge
+
+services:
+  registry:
+    build:
+      context: ./registry
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./registry:/app
+    environment:
+      - NODE_ENV=production
+
+
+

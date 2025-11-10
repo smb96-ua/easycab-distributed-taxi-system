@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  taxi:
+    build:
+      context: ./taxi
+      dockerfile: Dockerfile
+    container_name: taxi_${TAXI_ID}
+    environment:
+      KAFKA_BROKER: ${KAFKA_BROKER}
+      TAXI_ID: ${TAXI_ID}
+      CENTRAL_HOST: ${CENTRAL_HOST}
+      CENTRAL_PORT: ${CENTRAL_PORT}
+      REGISTRY_HOST: ${REGISTRY_HOST}
+      REGISTRY_PORT: ${REGISTRY_PORT}
+      CERT_PATH: ${CERT_PATH}
+      KEY_PATH: ${KEY_PATH}
+      DISPLAY: $DISPLAY
+    volumes:
+      - ./taxi:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    command: python EC_DE.py --taxi_id ${TAXI_ID} --central_host ${CENTRAL_HOST} --central_port ${CENTRAL_PORT} --kafka ${KAFKA_BROKER} --registry_url https://${REGISTRY_HOST}:${REGISTRY_PORT} --cert_path /app/server_cert.pem --key_path /app/server_key.pem
+    ports:
+      - "${TAXI_PORT}:${TAXI_PORT}"
+
+  sensor:
+    build:
+      context: ./sensor
+    environment:
+      KAFKA_BROKER: ${KAFKA_BROKER}
+      TAXI_ID: ${TAXI_ID}
+    command: python EC_S.py --kafka ${KAFKA_BROKER} --taxi_id ${TAXI_ID}
+    ports:
+      - "${SENSOR_PORT}:6000"
+
+  viewer_taxi:
+    build: ./taxi
+    environment:
+      DISPLAY: $DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    privileged: true
+    command: python EC_Viewer.py --kafka 192.168.210.206:29092 --group_id viewer_taxi

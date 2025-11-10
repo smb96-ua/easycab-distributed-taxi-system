@@ -1,0 +1,3 @@
+# Registro de taxis
+# Formato: id, status, timestamp
+

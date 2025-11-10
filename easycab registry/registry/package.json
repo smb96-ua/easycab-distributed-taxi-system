@@ -1,0 +1,12 @@
+{
+  "name": "ec_registry",
+  "version": "1.0.0",
+  "description": "Servicio EC_Registry para gestionar registros de taxis",
+  "main": "EC_Registry.js",
+  "scripts": {
+    "start": "node EC_Registry.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

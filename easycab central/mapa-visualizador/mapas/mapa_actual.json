@@ -1,0 +1,37 @@
+{
+    "taxis": {
+        "1": {
+            "position": [
+                20,
+                10
+            ],
+            "status": "LIBRE",
+            "token": "76e457e5-0f5a-445a-822e-a4322f9a0a1f"
+        },
+        "2": {
+            "position": [
+                20,
+                10
+            ],
+            "status": "LIBRE",
+            "token": "17445580-b836-4dd1-8195-b25e61b37bc3"
+        },
+        "3": {
+            "position": [
+                10,
+                20
+            ],
+            "status": "LIBRE",
+            "token": "a48961fa-893d-4537-9fe4-3c3a476ceade"
+        },
+        "5": {
+            "position": [
+                1,
+                1
+            ],
+            "status": "LIBRE",
+            "token": "4b30dfb1-6a6b-4076-8d76-d11caf0d2192"
+        }
+    },
+    "customers": {}
+}

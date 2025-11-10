@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  central:
+    container_name: central  # Asigna el nombre literal "central"
+    build: ./central
+    ports:
+      - "5000:5000"
+    environment:
+      KAFKA_BROKER: 192.168.210.206:29092
+      DISPLAY: $DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix 
+      - ./mapa-visualizador/mapas:/app/mapas  # Montamos el directorio local 'mapas' al contenedor
+    privileged: true
+    command: python EC_Central.py --host 0.0.0.0 --port 5000 --kafka 192.168.210.206:29092
+
+  cambiar_destino:
+    build: ./central  
+    environment:
+      KAFKA_BROKER: 192.168.210.206:29092
+      DISPLAY: $DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix 
+    privileged: true
+    command: python cambiar_destino.py
+
